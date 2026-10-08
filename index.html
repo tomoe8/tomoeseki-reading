@@ -246,6 +246,31 @@
   .about-row p{margin:0 0 12px; font-size:0.92rem;}
   .about-row p:last-child{margin-bottom:0;}
   .about-row .facts{font-size:0.8rem; color:var(--ink-soft); margin-top:12px;}
+
+  .suimei-details{
+    margin-top:26px; padding-top:20px; border-top:1px solid var(--line-soft);
+    max-width:640px;
+  }
+  .suimei-details summary{
+    cursor:pointer; list-style:none; font-family:"Fraunces",serif;
+    font-weight:600; font-size:0.98rem; color:var(--thread);
+    display:flex; align-items:center; gap:8px; user-select:none;
+  }
+  .suimei-details summary::-webkit-details-marker{ display:none; }
+  .suimei-details summary::before{
+    content:"+"; display:inline-flex; align-items:center; justify-content:center;
+    width:18px; height:18px; border:1px solid var(--thread); border-radius:50%;
+    font-size:0.8rem; flex-shrink:0; transition:transform .2s;
+  }
+  .suimei-details[open] summary::before{ content:"\2212"; }
+  .suimei-details summary .jp{ display:block; font-size:0.74em; margin-top:2px; color:var(--ink-soft); font-weight:400; margin-left:26px; }
+  .suimei-body{ margin-top:14px; }
+  .suimei-body p{ margin:0 0 12px; font-size:0.88rem; color:var(--ink-soft); line-height:1.65; }
+  .suimei-body ul{ margin:0 0 14px; padding-left:18px; }
+  .suimei-body li{ margin:0 0 6px; font-size:0.88rem; color:var(--ink-soft); line-height:1.5; }
+  .suimei-body .suimei-subhead{ font-family:"Fraunces",serif; font-weight:600; color:var(--ink); font-size:0.94rem; margin:18px 0 8px; }
+  .suimei-body .suimei-quotes li{ font-style:italic; }
+  .suimei-body .suimei-sig{ margin-top:16px; padding-top:12px; border-top:1px solid var(--line-soft); font-size:0.78rem; color:var(--ink-soft); }
   .lattice-divider{
     height:64px;
     background-repeat:repeat;
@@ -825,6 +850,43 @@
         <p class="facts">South East England · Japanese & English · Online & in-person</p>
       </div>
     </div>
+
+    <details class="suimei-details">
+      <summary>What is Yamato Wisdom Joho Suimei-gaku?<span class="jp">やまとの智恵情報推命学®とは？</span></summary>
+      <div class="suimei-body">
+        <p>Yamato Wisdom Joho Suimei-gaku is a unique Japanese divination system developed from ancient Japanese wisdom.</p>
+        <p>It incorporates ancient principles of ancient Japanese divination traditions and traditional calendars, classical texts such as the Sendai Kuji Hongi Taisei-kyo, as well as concepts from astronomy, quantum physics, theology, and philosophy.</p>
+        <p>By translating various personal information into numbers, it explores an individual's talents, personality, energy, fortune, and the flow of life.</p>
+        <p>Based on information such as your date of birth and name, the system identifies your "Energy" from 1 to 9. Each Energy has its own characteristics, providing a way to gain a deeper understanding of yourself.</p>
+
+        <p class="suimei-subhead">What can be explored?</p>
+        <ul>
+          <li>Your natural talents and personality</li>
+          <li>The characteristics of your personal energy</li>
+          <li>Your potential and ways of living that feel authentic to you</li>
+          <li>Patterns that may emerge in your relationships with others</li>
+          <li>The flow of your life and fortune</li>
+        </ul>
+
+        <p>Rather than simply predicting the future, Yamato Wisdom Joho Suimei-gaku® offers a perspective for understanding the qualities and energy you were born with, and considering how you can make use of them in your life.</p>
+
+        <p class="suimei-subhead">One-to-One Readings &amp; Reflective Work in Japanese and English</p>
+        <p>This unique method has traditionally been shared primarily in Japanese. Near &amp; Dear offer in both Japanese and English, with a focus on relationships and deeper self-understanding.</p>
+        <p>In a one-to-one personal reading, we explore your Energy while gently looking at the relationship concerns or personal questions you may be experiencing.</p>
+        <p>There is also a reflective writing programme inspired by journaling, designed to deepen your understanding of yourself through writing.</p>
+        <p>By responding to guided questions and putting your thoughts and feelings into words, you can begin to explore questions such as:</p>
+        <ul class="suimei-quotes">
+          <li>"What am I really feeling?"</li>
+          <li>"Why am I struggling in this particular relationship?"</li>
+          <li>"What kind of relationships do I truly want?"</li>
+          <li>"How can I make use of my talents and individuality?"</li>
+        </ul>
+        <p>The aim is not simply to be given an answer, but to understand yourself more deeply and discover the answers that already exist within you.</p>
+        <p>This is the approach to Yamato Wisdom Joho Suimei-gaku that I offer.</p>
+
+        <p class="suimei-sig">Divination Specialist: Tomoe Seki<br>Specialist Licence No.: 10084</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -949,7 +1011,7 @@
         <label for="f-dob">Your date of birth <span class="req-tag">*</span></label>
         <input id="f-dob" name="your_date_of_birth" type="date" required>
         <label for="f-birthplace">Your birthplace <span class="req-tag">*</span></label>
-        <input id="f-birthplace" name="your_birthplace" type="text" placeholder="City, country" required>
+        <input id="f-birthplace" name="your_birthplace" type="text" placeholder="City, country" autocomplete="off" required>
         <label for="f-birthtime">Your birth time <span class="opt-tag">(optional)</span></label>
         <input id="f-birthtime" name="your_birth_time" type="time" placeholder="Not required">
 
@@ -958,7 +1020,7 @@
           <label for="f-dob2b">Their date of birth <span class="req-tag">*</span></label>
           <input id="f-dob2b" name="their_date_of_birth" type="date">
           <label for="f-birthplace2">Their birthplace <span class="req-tag">*</span> <span class="opt-tag">(city, country — or "not sure")</span></label>
-          <input id="f-birthplace2" name="their_birthplace" type="text" placeholder="City, country — or &quot;not sure&quot;">
+          <input id="f-birthplace2" name="their_birthplace" type="text" placeholder="City, country — or &quot;not sure&quot;" autocomplete="off">
           <label for="f-birthtime2">Their birth time <span class="opt-tag">(optional)</span></label>
           <input id="f-birthtime2" name="their_birth_time" type="time" placeholder="Not required">
         </div>
