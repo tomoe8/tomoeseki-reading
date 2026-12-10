@@ -281,9 +281,9 @@ section.band.dark .step .n{color:#D9C49A}
 .card .btn{margin-top:auto;align-self:flex-start}
 .card .spacer{flex:1}
 .note-row{margin-top:26px;font-size:.92rem;color:var(--muted);max-width:70ch}
-.prog-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:40px}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
 .prog{border:1px solid var(--line);background:var(--ivory);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
-.prog.signature{border-color:var(--brass)}
+.prog.signature{border-color:var(--brass);grid-column:1/-1}
 .tag{align-self:flex-start;font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);border:1px solid var(--brass);padding:5px 10px}
 .prog .btn{align-self:flex-start;margin-top:auto}
 @media (max-width:860px){.prog-grid{grid-template-columns:1fr}}
@@ -371,7 +371,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage-dee
 .cta-band h2{max-width:18ch}
 
 /* Footer */
-footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92rem}
+footer.site{background:var(--charcoal);color:#E8E3D6;border-top:0;padding:64px 0 36px;font-size:.92rem}footer.site .brand b,footer.site .brand small{color:var(--ivory)}footer.site .muted{color:#CFCABB}footer.site .foot-grid h5{color:#D4B97F}footer.site .foot-grid a{color:#DCD7C8}footer.site .foot-grid a:hover{color:#fff}footer.site .foot-base{border-top-color:rgba(245,241,232,.22);color:#BDB8A9}.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}.voice{margin:0;padding:28px;border:1px solid var(--line);background:var(--paper)}.voice p{margin:0 0 14px;font-family:var(--display);font-size:1.15rem;line-height:1.6}.voice cite{font-style:normal;font-size:.85rem;letter-spacing:.08em;color:var(--muted)}@media (max-width:900px){.voices{grid-template-columns:1fr}}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
 .foot-grid h5{font-family:var(--body);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--sage-deep)}
 .foot-grid a{display:block;text-decoration:none;padding:3px 0;color:var(--muted)}
@@ -521,6 +521,14 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
     </div>
   </section>
 
+  <section class="band" id="voicesBand" hidden style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="eyebrow">Kind words</div>
+      <h2>What people say after a session.</h2>
+      <div class="voices" id="homeVoices"></div>
+    </div>
+  </section>
+
   <section class="band tint">
     <div class="wrap">
       <div class="cta-band">
@@ -619,7 +627,7 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
 
   <section class="band tint" id="programmes" style="scroll-margin-top:90px">
     <div class="wrap">
-      <div class="eyebrow">Programmes</div>
+      <div class="eyebrow">Packages &amp; ongoing</div>
       <h2>For a longer journey</h2>
       <p class="lede" style="margin-top:16px">Begin with a deeper understanding of yourself, then return each month or season to review and plan.</p>
       <div class="prog-grid">
@@ -638,36 +646,40 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
             <li>Clarity on your future direction</li>
             <li>A personal action plan</li>
           </ul>
-          <p class="spaced" style="margin:0">Three separate sessions, spaced over 8–10 weeks, so you have time to reflect between each one.</p>
+          <p class="spaced" style="margin:0">Three separate sessions, spaced over 8–10 weeks, so you have time to reflect between each one. Valid for four months from purchase.</p>
           <p class="muted" style="font-size:.92rem;margin:0">Save £30 compared with booking each session individually.</p>
           <a class="btn" href="#book" data-book="personal-compass">Book The Personal Compass</a>
+        </div>
+        <div class="prog">
+          <span class="tag" style="color:var(--sage-deep);border-color:var(--sage-deep)">Flexible</span>
+          <h3 style="font-size:2.2rem">The Three-Session Pass</h3>
+          <p class="muted" style="margin:0">Three sessions, used as you like.</p>
+          <div class="price-big">£255 <small>3 sessions × 50 min · £85 each</small></div>
+          <p>A ticket for three 50-minute sessions, £85 each instead of £95. Use it on any £95 session, in any order. Valid for six months.</p>
+          <p class="muted" style="font-size:.92rem;margin:0">Save £30 compared with booking three sessions separately.</p>
+          <a class="btn" href="#book" data-book="three-session-pass">Book The Three-Session Pass</a>
         </div>
         <div class="prog">
           <span class="tag" style="color:var(--sage-deep);border-color:var(--sage-deep)">Ongoing</span>
           <h3 style="font-size:2.2rem">The Monthly Compass</h3>
           <p class="muted" style="margin:0">Monthly ongoing support.</p>
-          <div class="price-big">£75 <small>per month · online</small></div>
+          <div class="price-big">£225 <small>for three months (£75 a month) · online</small></div>
           <ul class="checks">
             <li>Monthly Check-in (30 minutes)</li>
             <li>Reflection &amp; Journaling (30 minutes)</li>
             <li>A clear theme for the month ahead</li>
           </ul>
           <p style="font-size:.95rem">A regular rhythm to review each month and set your direction for the next.</p>
-          <p class="spaced" style="margin:0">Minimum three months, then cancel any time.</p>
+          <p class="spaced" style="margin:0">Paid in advance for three months. After that you can continue with another three months, or stop.</p>
           <p class="muted" style="font-size:.92rem;margin:0">Save £25 a month compared with booking each session individually.</p>
           <a class="btn" href="#book" data-book="monthly-compass">Book The Monthly Compass</a>
         </div>
       </div>
-      <div class="further" id="cat-further">
-        <div class="eyebrow">Going further</div>
-        <h2 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:0 0 6px">For when you'd like to look more deeply.</h2>
-        <p class="muted" style="margin:0">50 minutes · £125 · Online or in person</p>
-        <div class="grid">
-          <div><h3>Relationships in Depth</h3><p>For several relationships at once, such as a family or a team.</p><a class="link" href="#book" data-book="relationships-depth">Book this session</a></div>
-          <div><h3>Deeper Patterns</h3><p>For patterns that keep repeating. We look at what sits beneath them, to help you move on.</p><a class="link" href="#book" data-book="deeper-patterns">Book this session</a></div>
-        </div>
+      <div style="margin-top:44px;max-width:70ch">
+        <div class="eyebrow">After the three sessions</div>
+        <p style="margin-top:12px">There's no need to decide straight away. In your third session we'll look at how things are going and when it would help to check in again. Some people choose a 30-minute <a href="#book" data-book="monthly-outlook">Monthly Check-in</a> (£50), a <a href="#book" data-book="seasonal">Seasonal Review</a> every three months, or <a href="#book" data-book="monthly-compass">The Monthly Compass</a>.</p>
       </div>
-      <p class="note-row">All prices are in GBP (£). 30-minute sessions and The Monthly Compass take place online. 50-minute sessions and The Personal Compass can also take place in person, by arrangement in South London. Sessions are offered in Japanese and English.</p>
+      <p class="note-row">All prices are in GBP (£). 30-minute sessions and The Monthly Compass take place online. 50- and 75-minute sessions, The Three-Session Pass and The Personal Compass can also take place in person, by arrangement in South London. Sessions are offered in Japanese and English.</p>
     </div>
   </section>
 </div>
@@ -827,12 +839,6 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
             <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email" required><span class="hint">Appointment details and any preparation materials are sent here.</span></div>
             <div class="field"><label for="f-phone">Telephone (optional)</label><input type="tel" id="f-phone" autocomplete="tel"></div>
           </div>
-          <div class="subhead"><b>Your birth details</b><span>Used only to prepare your session.</span></div>
-          <div class="two">
-            <div class="field"><label for="f-dob">Date of birth</label><input type="date" id="f-dob" required></div>
-            <div class="field"><label for="f-tob">Time of birth (optional)</label><input type="time" id="f-tob"><span class="hint">If you know it. Leave blank if you're not sure.</span></div>
-          </div>
-          <div class="field"><label for="f-pob">Place of birth</label><input type="text" id="f-pob" placeholder="Town or city, country" required></div>
           <div class="field"><label for="f-notes">Anything you'd like me to know (optional)</label><textarea id="f-notes" placeholder="For example, what has brought you here, or a decision you are considering."></textarea><span class="hint">If you mention other people, please share only what you're comfortable with. Everything is kept confidential, as described in the <a href="#policies" data-policy="privacy">Privacy Policy</a>.</span></div>
         </fieldset>
         <fieldset>
@@ -896,13 +902,13 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
       <details><summary>What happens during a Relationship Reflection session?</summary><div class="a"><p>You will receive a guided worksheet to complete in your own time. During the session, we will explore your written reflections and consider your experiences, perspectives, and possible next steps.</p></div></details>
       <details><summary>Do I need to prepare anything?</summary><div class="a"><p>When you book, I will ask for your date of birth and country of birth. These are used to prepare your session.</p><p>No other preparation is needed.</p></div></details>
       <details><summary>Are sessions available in Japanese?</summary><div class="a"><p>Yes. Sessions are available in both Japanese and English.</p></div></details>
-      <details><summary>Are sessions available online?</summary><div class="a"><p>Yes. All sessions are available online. 50-minute sessions can also take place in person, by arrangement in South London.</p></div></details>
+      <details><summary>Are sessions available online?</summary><div class="a"><p>Yes. All sessions are available online. 50- and 75-minute sessions can also take place in person, by arrangement in South London.</p></div></details>
       <details><summary>Are sessions private and recorded?</summary><div class="a"><p>The session is private. I do not record sessions.</p></div></details>
       <details><summary>Where do in-person sessions take place?</summary><div class="a"><p>In-person sessions take place in South London, by arrangement. The meeting location is confirmed in advance, and is always a quiet, comfortable setting suited to a private conversation.</p></div></details>
       <details><summary>Is the price the same for online and in-person sessions?</summary><div class="a"><p>Yes. Session prices are the same whether we meet online or in person. If you would like to meet at a location of your choice, any travel costs will be agreed with you before your booking is confirmed.</p></div></details>
-      <details><summary>Are all sessions available in person?</summary><div class="a"><p>In-person appointments are available for 50-minute sessions and The Personal Compass. 30-minute sessions and The Monthly Compass take place online.</p></div></details>
+      <details><summary>Are all sessions available in person?</summary><div class="a"><p>In-person appointments are available for 50- and 75-minute sessions, The Three-Session Pass and The Personal Compass. 30-minute sessions and The Monthly Compass take place online.</p></div></details>
       <details><summary>Should I choose online or in person?</summary><div class="a"><p>Both work equally well. Online sessions are convenient if you have a busy schedule or live further away. In-person sessions suit anyone who prefers a face-to-face conversation.</p></div></details>
-      <details><summary>Can I book more than one session?</summary><div class="a"><p>Absolutely. You can book individual sessions or choose The Personal Compass. You are also welcome to return for a monthly or seasonal check-in whenever it suits you.</p></div></details>
+      <details><summary>Can I book more than one session?</summary><div class="a"><p>Absolutely. You can book individual sessions, or choose The Three-Session Pass or The Personal Compass. You are also welcome to return for a monthly or seasonal check-in whenever it suits you.</p></div></details>
       <details><summary>Is this a substitute for professional advice?</summary><div class="a"><p>No. Sessions are for reflection and planning, and are not a substitute for professional financial, legal, medical or career advice. Any decisions you make remain your own.</p></div></details>
       <details><summary>How do I pay?</summary><div class="a"><p>You pay by card when you book online. Your appointment is confirmed as soon as payment is complete, and you will receive a confirmation email.</p></div></details>
       <details><summary>What is your cancellation policy?</summary><div class="a"><p>Cancel or reschedule at least 48 hours before your session for a full refund or a free transfer. Later cancellations may incur a fee. See the <a href="#policies" data-policy="booking">Booking, Cancellation &amp; Refund Policy</a> for full details.</p></div></details>
@@ -924,7 +930,7 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
   </div></div>
   <div class="wrap">
     <div class="policy prose on" id="pol-booking" role="tabpanel" aria-labelledby="tab-booking">
-      <p class="updated">Last updated: 3 December 2026</p>
+      <p class="updated">Last updated: 6 December 2026</p>
       <p>Thank you for choosing to book a session with Tomoé Seki. Please read the following policy before confirming your appointment.</p>
       <h2>1. Booking</h2>
       <p>All sessions are available by advance booking.</p>
@@ -960,12 +966,13 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
       <p>If you are more than 15 minutes late without contacting me, the appointment may be treated as a missed session.</p>
       <h2>8. Session Packages</h2>
       <p>Any multi-session programme will have its own agreed schedule and terms. Unless otherwise stated, sessions should be completed within the agreed programme period.</p>
-      <p>The Monthly Compass has a minimum term of three months. After that, you can cancel at any time by letting me know before your next monthly payment, and no further payments will be taken.</p>
+      <p>The Three-Session Pass and The Personal Compass are paid in advance. The Three-Session Pass is valid for six months from purchase, and The Personal Compass for four months. Sessions not used by then expire.</p>
+      <p>The Monthly Compass is sold as a three-month block (£225), paid in advance by card. Each month includes two 30-minute sessions, which do not carry over to the next month. At the end of the three months you can renew for another block or stop. If you cancel after the block has begun, sessions already held are charged at the standard £50 rate and the remainder is refunded.</p>
       <p>If you wish to cancel an unused part of a programme, any refund will be calculated fairly, taking into account sessions already delivered and any applicable legal rights.</p>
-      <p>If you cancel The Personal Compass after it has begun, sessions already held are charged at the standard £95 rate, and the remainder is refunded.</p>
+      <p>If you cancel The Three-Session Pass or The Personal Compass after it has begun, sessions already held are charged at the standard £95 rate, and the remainder is refunded.</p>
       <h2>9. Contact</h2>
       <p>For cancellations, changes, or questions about your booking, please contact:</p>
-      <dl><dt>Name</dt><dd>Tomoé Seki</dd><dt>Company</dt><dd>Wisdom Castle UK Ltd (company no. 13344131)</dd><dt>Address</dt><dd>31A Holly Bush Lane, Sevenoaks, Kent TN13 3TJ</dd><dt>Email</dt><dd>info.tomoe.seki@gmail.com</dd><dt>Website</dt><dd>tomoeseki-reading.vercel.app</dd></dl>
+      <dl><dt>Name</dt><dd>Tomoé Seki</dd><dt>Company</dt><dd>Wisdom Castle UK Ltd (company no. 13344131)</dd><dt>Address</dt><dd>31A Holly Bush Lane, Sevenoaks, Kent TN13 3TJ</dd><dt>Email</dt><dd>info.tomoe.seki@gmail.com</dd><dt>Website</dt><dd>tomoeseki.vercel.app</dd></dl>
     </div>
 
     <div class="policy prose" id="pol-privacy" role="tabpanel" aria-labelledby="tab-privacy">
@@ -981,7 +988,7 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
       <h3>Personal and contact information</h3>
       <ul><li>Your name</li><li>Email address</li><li>Telephone number, if provided</li></ul>
       <h3>Birth details</h3>
-      <ul><li>Date of birth</li><li>Place of birth</li><li>Time of birth, if provided</li></ul>
+      <ul><li>Date of birth</li><li>Country of birth</li></ul>
       <h3>Booking information</h3>
       <ul><li>Your chosen session</li><li>Appointment date and time</li><li>Payment and transaction records</li></ul>
       <h3>Information shared during sessions</h3>
@@ -1080,16 +1087,17 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
     "understanding":{name:"Understanding Each Other",price:95,len:50,dur:"50 minutes",desc:"A closer look at your character and the other person's, to see how you relate and where you differ."},
     "seasonal":{name:"Seasonal Review",price:95,len:50,dur:"50 minutes",desc:"Every three months, look back on the last season and set your focus for the next, with a view of the months ahead."},
     "year-ahead":{name:"Your Year Ahead",price:95,len:50,dur:"50 minutes",desc:"The themes and rhythm of your year, so you can plan with more confidence."},
-    "relationships-depth":{name:"Relationships in Depth",price:125,len:50,dur:"50 minutes",desc:"For several relationships at once, such as a family or a team."},
-    "deeper-patterns":{name:"Deeper Patterns",price:125,len:50,dur:"50 minutes",desc:"For patterns that keep repeating. We look at what sits beneath them, to help you move on."},
+    "relationships-depth":{name:"Relationships in Depth",price:125,len:75,dur:"75 minutes",desc:"For several relationships at once, such as a family or a team."},
+    "deeper-patterns":{name:"Deeper Patterns",price:125,len:75,dur:"75 minutes",desc:"For patterns that keep repeating. We look at what sits beneath them, to help you move on."},
     "personal-compass":{name:"The Personal Compass",price:255,len:50,dur:"3 × 50 minutes, over 8–10 weeks",desc:"Review, Explore, Plan: three sessions from where you are now to a practical plan.",programme:true},
-    "monthly-compass":{name:"The Monthly Compass",price:75,per:" / month",len:30,dur:"2 × 30 minutes each month",desc:"A Monthly Check-in and a Reflection & Journaling session each month. Minimum three months, then cancel any time.",programme:true}
+    "three-session-pass":{name:"The Three-Session Pass",price:255,len:50,dur:"3 × 50 minutes, valid for six months",desc:"A ticket for three 50-minute sessions, £85 each instead of £95. Use it on any £95 session, in any order. Valid for six months. Save £30 compared with booking three sessions separately.",programme:true},
+    "monthly-compass":{name:"The Monthly Compass",price:225,len:30,dur:"3 months · 2 × 30 minutes each month",desc:"A Monthly Check-in and a Reflection & Journaling session each month, for three months. Paid in advance.",programme:true}
   };
   var GROUPS = [
     {id:"short", title:"30 minutes · £50", fmt:"Online", sessions:["relationship-reflection","monthly-outlook","choosing-timing"]},
-    {id:"full", title:"50 minutes · £95", fmt:"Online or in person", sessions:["self-discovery","decision","understanding","seasonal","year-ahead"]}
+    {id:"full", title:"50 minutes · £95", fmt:"Online or in person", sessions:["self-discovery","decision","understanding","seasonal","year-ahead"]},
+    {id:"deep", title:"75 minutes · £125", fmt:"Online or in person", sessions:["relationships-depth","deeper-patterns"], note:"Any £95 session can also be extended to 75 minutes for £125. Just mention it when you book."}
   ];
-  var FURTHER = ["relationships-depth","deeper-patterns"];
   var POSTS = [
     {id:"journal-what-is-ikigai",tag:"Ikigai",title:"What is Ikigai?",ex:"Meaning is often found in the everyday, not in one extraordinary purpose."},
     {id:"journal-numerology",tag:"Self-understanding",title:"Is Joho Suimei Gaku the same as numerology?",ex:"Two ways of working with numbers, and how they differ."},
@@ -1113,13 +1121,13 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
   /* ---------- Render sessions page ---------- */
   document.getElementById("catNav").innerHTML = GROUPS.map(function(g,i){
     return '<button type="button" data-cat="'+g.id+'"><span>0'+(i+1)+'</span><b>'+esc(g.title)+'</b></button>';
-  }).join("") + '<button type="button" data-cat="programmes"><span>03</span><b>Programmes</b></button><button type="button" data-cat="further"><span>04</span><b>Going further</b></button>';
+  }).join("") + '<button type="button" data-cat="programmes"><span>04</span><b>Packages &amp; ongoing</b></button>';
 
   document.getElementById("catBlocks").innerHTML = GROUPS.map(function(g){
     return '<div class="menu-group" id="cat-'+g.id+'"><div class="menu-head"><h2>'+esc(g.title)+'</h2><span class="fmt">'+esc(g.fmt)+'</span></div><ul class="menu-list">'+g.sessions.map(function(id){
       var s = SESSIONS[id];
       return '<li><button type="button" class="mi" data-pop="'+id+'" aria-expanded="false">'+esc(s.name)+(s.start?'<span class="start">Start here</span>':'')+'</button></li>';
-    }).join("")+'</ul></div>';
+    }).join("")+'</ul>'+(g.note?'<p class="muted" style="margin:14px 0 0;font-size:.95rem">'+esc(g.note)+'</p>':'')+'</div>';
   }).join("");
 
   /* ---------- Session details pop-up ---------- */
@@ -1184,6 +1192,12 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
   }
   document.getElementById("postList").innerHTML = POSTS.map(postCard).join("");
   document.getElementById("homePosts").innerHTML = POSTS.map(postCard).join("");
+  /* Kind words: add real, consented feedback here. The section stays hidden while this list is empty. */
+  var TESTIMONIALS = [];
+  if(TESTIMONIALS.length){
+    document.getElementById("homeVoices").innerHTML = TESTIMONIALS.map(function(t){ return '<figure class="voice"><p>“'+esc(t.quote)+'”</p><cite>'+esc(t.name)+'</cite></figure>'; }).join("");
+    document.getElementById("voicesBand").hidden = false;
+  }
 
   /* ---------- Router ---------- */
   var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
@@ -1247,13 +1261,12 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
   function opt(id){ var s = SESSIONS[id]; return '<option value="'+id+'">'+esc(s.name)+' · £'+s.price+(s.per||"")+'</option>'; }
   sel.innerHTML = GROUPS.map(function(g){
     return '<optgroup label="'+esc(g.title+" · "+g.fmt)+'">'+g.sessions.map(opt).join("")+'</optgroup>';
-  }).join("") + '<optgroup label="Programmes">'+opt("personal-compass")+opt("monthly-compass")+'</optgroup>' + '<optgroup label="Going further · 50 minutes · £125">'+FURTHER.map(opt).join("")+'</optgroup>';
+  }).join("") + '<optgroup label="Packages &amp; ongoing">'+opt("three-session-pass")+opt("personal-compass")+opt("monthly-compass")+'</optgroup>';
   sel.value = "self-discovery";
 
   var dateIn = document.getElementById("f-date");
   var today = new Date(); today.setDate(today.getDate()+2);
   dateIn.min = today.toISOString().slice(0,10);
-  document.getElementById("f-dob").max = new Date().toISOString().slice(0,10);
 
   function setSession(id){ if(SESSIONS[id]){ sel.value = id; updateSummary(); resetDone(); } }
   function radio(name){ var r = document.querySelector('input[name="'+name+'"]:checked'); return r ? r.value : ""; }
@@ -1286,11 +1299,6 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
     if(!name) problems.push("your name");
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push("a valid email address");
     if(!date) problems.push("a preferred date");
-    var dob = document.getElementById("f-dob").value;
-    var pob = document.getElementById("f-pob").value.trim();
-    var tob = document.getElementById("f-tob").value;
-    if(!dob) problems.push("your date of birth");
-    if(!pob) problems.push("your place of birth");
     if(problems.length){ err.textContent = "Please add " + problems.join(", ") + "."; return; }
     if(!document.getElementById("f-policy").checked){ err.textContent = "Please confirm that you have read and agree to the Booking, Cancellation & Refund Policy."; return; }
     err.textContent = "";
@@ -1310,10 +1318,6 @@ footer.site{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.92re
       "Name: " + name,
       "Email: " + email,
       "Telephone: " + (document.getElementById("f-phone").value.trim() || "Not provided"),
-      "",
-      "Date of birth: " + new Date(dob+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),
-      "Time of birth: " + (tob || "Not known"),
-      "Place of birth: " + pob,
       "",
       "Notes: " + (document.getElementById("f-notes").value.trim() || "None"),
       "",
